@@ -1,0 +1,259 @@
+body{
+    background-color: gainsboro;
+}
+/* header{
+    background-color: aqua;
+} */
+
+main{
+    background-color: white;
+}
+
+footer{
+    background-color: beige;
+}
+.footer > p:nth-child(1){margin-top:0;}
+    html, body{
+        min-height: 100vb;
+        display: flex;
+        flex-direction: column; 
+    }
+    .main{
+        flex: 1;
+    }
+
+/* head 설정 */
+        body{
+            padding: 0;
+            margin: 0;
+            background-color: rgba(177, 174, 174, 0.962);
+        }
+        .index_header{
+            border-radius: 10px;
+            display: flex;
+            background-color: black;
+            /* color: white; */
+            justify-content: space-between;
+            color: white;
+        }
+        @media (max-width:100%){
+            .logo{
+                width: 30%;
+            }
+            .menu{
+                width: 30%;
+                justify-content: right;
+            }
+        }
+        @media (max-width:1024px) {
+            .header{
+                flex-direction: column;
+            }
+            .logo{
+                width: auto;
+                justify-content: center;
+            }
+            .nav{
+                flex-direction: column;
+                align-items: center;
+            }
+            .menu{
+                width: auto;
+                flex-direction: row;
+                justify-content: center;
+            }
+            .menu-bar{
+                color: white
+            }
+        }
+        .logo{
+            display: flex;
+            align-items: center;  /* 아래의 태그를 세로 중앙정렬 */
+            /* justify-content: left; 아래의 태그를 가로 중앙정렬 */
+            /* width: 30%; */
+        }
+        
+        .nav{
+            display: flex;
+            list-style: none;
+            align-items: center;
+            padding: 0px;
+            gap: 30px;
+        }
+        .nav>li:hover{
+            font-weight: bold;
+            background-color: white;
+            color: black;
+            border-radius: 10px;
+            a{
+                color: black;
+            }
+        }
+
+        .menu{
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 10px;
+            padding: 0px;
+        }
+        .menu-bar{
+            display: none;
+        }
+        /* font관련 속성은 상속이 일어남. 하지만 a 태그를 별도 처리 */
+        .header{
+            color:white;
+        }
+        /* a태그는 text가 상속되지 않으며 별도로 설정해야한다. a:link, a:puple, a:visit */
+        a{
+            color:white;
+            text-decoration: none;
+        }
+        .fa-accusoft{
+            font-size: 50px;
+        }
+        /* main */
+        main{
+            position: relative;
+        }
+
+        .main_wrap{
+            position: absolute;
+            left:50%;
+        }
+        .main_loginwrap{
+            position: absolute;
+            top: 50%;
+            left:50%;
+            transform: translate(-50%,-50%);
+        }
+
+        /* footer */
+        .footer{
+            color: white;
+            background-color: black;
+            text-align: center;
+        }
+
+        /* 로그인 페이지 설정 */
+        body{
+            /* width: fit-content; */
+            width: 50%;
+            margin: 0 auto;
+        }
+        #login_wrap{
+            background-color: rgb(228, 224, 224);
+            border-radius: 10px;
+            width: 100%;
+            padding-top: 10px;
+            padding-left: 10px;
+            padding-bottom: 10px;
+        }
+        #login_wrap > h3{
+            color: rgb(85, 27, 230);
+        }
+        .loginbox{
+            list-style: none;
+            padding: 0;
+        }
+        .loginbox>li{
+            padding-bottom: 10px;
+            padding-left: 20px;
+        }
+        .loginbox>li:nth-child(1) > input{
+            width: 93%;
+            height: 30px;
+            background-color: gainsboro;
+            border-radius: 5px;
+        }
+        .loginbox input[type="password"]{
+            width: 93%;
+            height: 30px;
+            background-color: gainsboro;
+            border-radius: 5px;
+        }
+        .loginbox input[type="submit"]{
+            width: 94%;
+            height: 30px;
+            background-color: rgba(85, 27, 230,0.9);
+            color: white;
+            border-radius: 5px;
+        }
+        a{
+            color: black;
+        }
+                /* #login_wrap{
+            width: 50%;
+            margin: 0 auto; 
+        }*/
+
+
+        /* member1 */
+        #member_wrap ul{
+            list-style: none;
+            padding: 0px;
+        }
+        #member_wrap span{
+            font-size: 10px;
+            color: red;
+        }
+        #member_wrap input{
+            margin-bottom: 10px;
+        }
+        .id_check{
+            position: relative;
+        }
+        .id_check button{
+            position: absolute;
+            top:7px;
+            right: 20px;
+            background-color: rgb(35, 134, 221);
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        ul input{
+            /* border: 1px solid blue; */
+            height: 30px;
+            width: 97%;
+        }
+        /* #password{
+            width: 100%;
+            height: 30px;
+        }
+        #Checkpassword{
+            width: 100%;
+            height: 30px;
+        }
+        #name{
+            width: 100%;
+            height: 30px;
+        }
+        #tel{
+            width: 100%;
+            height: 30px;
+        }
+        */
+        #fullemail{
+            border: 1px solid red;
+            /* width: 580px; */
+            width: 100%;
+        }
+        #fullemail > input{
+            width: 40%;
+        }
+        /* #Femail{
+            width: 45%;
+            margin-right: 1%;
+        }
+        #Lemail{
+            width: 45%;
+            margin-left: 1%;
+        } */
+        #join, #cancle{
+            width:10%;
+        }
+        #join{
+            margin-left: 42%;
+        }

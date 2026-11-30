@@ -1,0 +1,13 @@
+{
+    "title":"자바프로그래밍기초",
+    "author":["이정현", "김길동"],
+    "price": 20000,
+    "print":function(){
+        console.log(title);
+    },
+    "addbook":{
+        "title":"자바프로그래밍기초",
+        "author":["이정현", "김길동"],
+        "price":3000
+    }
+}

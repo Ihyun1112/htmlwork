@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {border:1px solid}
+        * {margin:0; padding:0;}
+    </style>
+</head>
+    <header>
+        <h2>Limbus Company 인벤</h2>
+    </header>
+    <main>
+        <!-- 네비게이트 -->
+         <nav>
+            <a href="#">홈</a>
+            <a href="#">공지사항</a>
+            <a href="#">자료실</a>
+            <a href="#">고객센터</a>
+         </nav>
+         <!-- h태그와 p태그를 한쌍으로 사용하여 제목(h)과 설명글(p)을 표시 -->
+         <h1>관리 대시보드</h1>
+         <p>업무 현황을 확인하는 페이지 입니다.</p>
+
+         <!-- 섹션은 글목록(사진포함) 또는 카드들의 집합공간(영역)을 의미하고 기사내용(article) -->
+         <section>
+            <article>
+                <h3>회원수</h3>
+                <h2>1,250명</h2>
+                <button>상세보기</button>
+            </article>
+
+            <article>
+                <h3>게시글</h3>
+                <h2>350건</h2>
+                <button>상세보기</button>
+            </article>
+
+            <article>
+                <h3>문의사항</h3>
+                <h2>25건</h2>
+                <button>상세보기</button>
+            </article>
+         </section>
+
+         <!-- 검색 -->
+         <div>
+            <h2>회원검색</h2>
+            <input type="text" placeholder="회원이름을 입력하세요">
+            <button>검색</button>
+         </div>
+    </main>
+    <footer>
+        <div>
+            <p>MY COMPANY</p>
+            <p>주소: 수원시 영통구 | 대표전화:02-123-4567</p>
+            <p>이메일: contact@mycompany.com</p>
+            <p>@2026 MY COMPANY. All Right Reserved</p>
+        </div>
+    </footer>
+    <script>
+        document.querySelectorAll("*").forEach(
+            tag =>{
+                let color = "#"+Math.floor(Math.random()*16777215).toString()
+                tag.style.borderColor=color
+            }
+        );
+        document.querySelector("html").style.borderColor="red"
+        document.getElementsByTagName("body")[0].style.borderColor="orange"
+        
+    </script>
+</body>
+</html>

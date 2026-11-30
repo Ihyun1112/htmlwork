@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>필터처리</title>
+</head>
+<body>
+        <ul id="display">
+            <li>검색 : <input type="text" name="" id="search"></li>
+        </ul>
+</body>
+<script>
+    // let result = data.filter(item=>item.includes("우유"));
+    // console.log(result);
+    //문제점 : 수동입력처리이므로 프로그램 구현이 안된상태
+    /*
+        데이터가 여러개 있습니다.
+        입력창에 검색값을 입력하고 엔터를 누를 때(키보드를 다운할 때/이벤트)
+        데이터값을 필터하고 필터한 결과를 변수에 저장한다.
+        특정위치에 리스트로 화면에 표현한다.(ul li를 사용하여 표현하시오.)
+    */
+   //데이터가 여러개 있습니다.
+   const data=["우유","사과","바나나","오렌지","망고","사과 주스","바나나 주스","오렌지 주스","망고 주스"]
+   //엔터를 누른다는 의미는 키보드를 실시간 확인하면서 enter 키를 확인한다는 의미(이벤트->엔터키를 확인)
+    
+    const display = document.getElementById("display")
+    document.querySelector("input[type='text']").addEventListener("keydown",function(e){
+        // console.log(e.key);
+        if(e.key === "Enter"){
+            //*********실제 작업을 처리하는 부분*********/
+            search=document.getElementById("search").value; //검색값
+            // console.log(search.value)
+            // console.log(data.filter(item=>item.includes(search.value)))
+            result = data.filter(item=>item.includes(search));
+            display.innerHTML=""
+            for(i=0; i< result.length; i++){
+                let li=document.createElement("li");
+                li.textContent=result[i];
+                display.appendChild(li);
+            }
+        }
+    });
+
+//추가적으로 구현할 사항: 사용자가 편리하게 사용할 수 있도록 UX기능을 확인하고 처리
+//예를 들어 검색 후 Enter를 누르면 검색내용은 지워지도록 처리하고 포커스(커서)를 검색값으로 이동
+//검색결과가 없을 경우 검색내용이 없습니다
+</script>
+</html>

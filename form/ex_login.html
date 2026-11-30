@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            padding-left: 20%;
+            padding-right: 20%;
+        }
+        .header{
+            background-color: rgb(177, 173, 173);
+            padding-bottom: 30px;
+        }
+        .login{
+            list-style: none;
+            border-radius: 5px;
+        }
+        .login > .title{
+            color:rgb(89, 13, 253);
+            font-size: 20px;
+            font-weight: bold;
+            padding-bottom: 30px;
+        }
+        .login > .user{
+            padding-left: 20px;
+        }
+        li > input[type="email"]{
+            width: 98%;
+            height: 30px;
+        }
+        li > input[type="password"]{
+            width: 98%;
+            height: 30px;
+        }
+        li > input[type="submit"]{
+            width: 99%;
+            height: 30px;
+        }
+
+
+    </style>
+</head>
+<body>
+    
+    <header class="header">
+    <ul class="login">
+        <li class="title">Login</li>
+        <div class="user">
+            <div class="id_password">
+                <li><input type="email" name="email" id="email" placeholder="Email"></li>
+                <li><input type="password" name="password" id="password" placeholder="Password"></li>
+            </div>
+            <li><input type="checkbox" name="save" id="save">아이디 저장하기 회원가입</li>
+            <li><input type="submit" value="Login"></li>
+        </div>
+    </ul>
+    </header>
+</body>
+</html>

@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>인내의 숲 월드</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#172b20;
+ font-family:Arial;overflow:hidden;
+}
+canvas{display:block;margin:auto}
+#hud{
+ position:fixed;top:10px;left:50%;
+ transform:translateX(-50%);
+ color:white;background:#173c29;
+ padding:12px 20px;border-radius:12px;
+ z-index:2;white-space:nowrap;
+}
+#menu{
+ position:fixed;inset:0;
+ background:#000c;color:white;
+ display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ z-index:5;text-align:center;
+}
+#menu button{
+ padding:12px 20px;margin:6px;
+ border:0;border-radius:9px;
+ background:#ffce45;font-size:17px;
+ cursor:pointer;
+}
+#controls{
+ position:fixed;bottom:15px;left:50%;
+ transform:translateX(-50%);
+ display:flex;gap:15px;z-index:3;
+}
+#controls button{
+ width:65px;height:60px;
+ border:0;border-radius:12px;
+ background:#ffffffbb;font-size:25px;
+}
+</style>
+</head>
+<body>
+
+<div id="hud">
+ 🍁 <span id="mapName">인내의 숲</span>
+ | 진행도 <span id="progress">0</span>%
+ | <span id="timer">0</span>초
+</div>
+
+<div id="menu">
+ <h1>🍁 인내의 숲 월드</h1>
+ <p>도전할 맵을 선택하세요!</p>
+ <div id="mapButtons"></div>
+ <p id="result"></p>
+</div>
+
+<div id="controls">
+ <button id="left">◀</button>
+ <button id="jump">▲</button>
+ <button id="right">▶</button>
+</div>
+
+<canvas id="game" width="900" height="650"></canvas>
+
+<script>
+const c=document.getElementById("game");
+const ctx=c.getContext("2d");
+
+const maps=[
+ {
+  name:"초록 숲",bg:["#83d9a0","#d7f5a9"],
+  color:"#80502d",difficulty:"쉬움",
+  platforms:[
+   [0,600,900],[80,530,120],[280,470,100],
+   [480,410,110],[680,350,100],[500,290,100],
+   [280,230,100],[80,170,100],[300,110,110],
+   [550,50,130]
+  ]
+ },
+ {
+  name:"얼음 동굴",bg:["#448dbb","#c5edff"],
+  color:"#a8e8f5",difficulty:"보통",
+  platforms:[
+   [0,600,900],[100,530,80],[260,460,75],
+   [450,390,75],[650,320,75],[470,250,75],
+   [260,180,75],[100,110,75],[380,50,100],
+   [650,-20,120]
+  ]
+ },
+ {
+  name:"용암 지대",bg:["#9c341d","#ff9c35"],
+  color:"#633b30",difficulty:"어려움",
+  platforms:[
+   [0,600,900],[50,520,70],[220,450,65],
+   [400,380,65],[620,310,65],[430,240,65],
+   [200,170,65],[420,100,65],[650,30,100]
+  ]
+ },
+ {
+  name:"하늘 정원",bg:["#529bd8","#d9efff"],
+  color:"#8cbd74",difficulty:"어려움",
+  platforms:[
+   [0,600,900],[180,520,65],[390,450,65],
+   [610,380,65],[400,310,65],[180,240,65],
+   [390,170,65],[620,100,65],[430,30,100]
+  ]
+ },
+ {
+  name:"어둠의 숲",bg:["#211c48","#67508b"],
+  color:"#54416f",difficulty:"매우 어려움",
+  platforms:[
+   [0,600,900],[100,520,65],[300,450,65],
+   [550,380,65],[320,310,65],[100,240,65],
+   [350,170,65],[600,100,65],[400,30,100]
+  ]
+ }
+];
+
+let map,platforms=[];
+let running=false,won=false;
+let cameraY=0,frame=0,startTime=0;
+let keys={};
+
+const p={
+ x:100,y:550,w:30,h:42,
+ vx:0,vy:0,ground:false
+};
+
+function makeButtons(){
+ const box=document.getElementById("mapButtons");
+ maps.forEach((m,i)=>{
+  const b=document.createElement("button");
+  b.innerHTML=(i+1)+". "+m.name+"<br>"+m.difficulty;
+  b.onclick=()=>startGame(i);
+  box.appendChild(b);
+ });
+}
+makeButtons();
+
+function startGame(index){
+ map=maps[index];
+ platforms=map.platforms.map(a=>({
+  x:a[0],y:a[1],w:a[2],h:15,
+  moving:false,goal:false
+ }));
+
+ // 움직이는 발판
+ if(index===0 || index===4){
+  platforms.push({
+   x:350,y:350,w:85,h:15,
+   moving:true,origin:350,range:100
+  });
+ }
+ if(index===1 || index===3){
+  platforms.push({
+   x:350,y:340,w:80,h:15,
+   moving:true,origin:350,range:130
+  });
+ }
+
+ // 목표 발판
+ let last=platforms.reduce((a,b)=>a.y<b.y?a:b);
+ platforms.push({
+  x:last.x,y:last.y-65,w:100,h:15,goal:true
+ });
+
+ p.x=100;p.y=550;p.vx=0;p.vy=0;
+ cameraY=0;frame=0;won=false;
+ startTime=Date.now();
+ running=true;
+
+ document.getElementById("mapName").textContent=map.name;
+ document.getElementById("result").textContent="";
+ document.getElementById("menu").style.display="none";
+ requestAnimationFrame(loop);
+}
+
+document.addEventListener("keydown",e=>{
+ keys[e.code]=true;
+ if(["Space","ArrowUp","ArrowDown"].includes(e.code))
+ e.preventDefault();
+});
+document.addEventListener("keyup",e=>keys[e.code]=false);
+
+function hold(id,key){
+ const b=document.getElementById(id);
+ b.addEventListener("pointerdown",e=>{
+  e.preventDefault();keys[key]=true;
+ });
+ ["pointerup","pointerleave","pointercancel"].forEach(ev=>{
+  b.addEventListener(ev,()=>keys[key]=false);
+ });
+}
+hold("left","ArrowLeft");
+hold("right","ArrowRight");
+hold("jump","Space");
+
+function update(){
+ frame++;
+
+ p.vx=0;
+ if(keys.ArrowLeft||keys.KeyA)p.vx=-4;
+ if(keys.ArrowRight||keys.KeyD)p.vx=4;
+ p.x+=p.vx;
+
+ if((keys.Space||keys.ArrowUp||keys.KeyW)&&p.ground){
+  p.vy=-11;p.ground=false;
+ }
+
+ p.vy+=0.5;
+ p.y+=p.vy;
+ p.ground=false;
+
+ platforms.forEach(a=>{
+  if(a.moving){
+   a.x=a.origin+Math.sin(frame*0.035)*a.range;
+  }
+
+  if(p.vy>=0&&
+   p.x+p.w>a.x&&p.x<a.x+a.w&&
+   p.y+p.h>=a.y&&
+   p.y+p.h-p.vy<=a.y){
+    p.y=a.y-p.h;
+    p.vy=0;p.ground=true;
+    if(a.goal)win();
+  }
+ });
+
+ p.x=Math.max(0,Math.min(870,p.x));
+
+ if(p.y>cameraY+750){
+  p.x=100;p.y=550;
+  p.vy=0;cameraY=0;
+ }
+
+ if(p.y-cameraY<250)cameraY=p.y-250;
+
+ let maxY=Math.min(...platforms.map(a=>a.y));
+ let progress=Math.max(0,Math.min(100,
+  Math.floor((550-p.y)/(550-maxY)*100)
+ ));
+ document.getElementById("progress").textContent=progress;
+ document.getElementById("timer").textContent=
+ Math.floor((Date.now()-startTime)/1000);
+}
+
+function draw(){
+ let g=ctx.createLinearGradient(0,0,0,650);
+ g.addColorStop(0,map.bg[0]);
+ g.addColorStop(1,map.bg[1]);
+ ctx.fillStyle=g;
+ ctx.fillRect(0,0,900,650);
+
+ ctx.save();
+ ctx.translate(0,-cameraY);
+
+ // 장식
+ for(let i=0;i<20;i++){
+  let x=(i*137)%900;
+  let y=(i*180)%1100;
+  ctx.fillStyle="#ffffff22";
+  ctx.beginPath();ctx.arc(x,y,25,0,7);ctx.fill();
+ }
+
+ platforms.forEach(a=>{
+  ctx.fillStyle=a.goal?"#ffce45":map.color;
+  ctx.fillRect(a.x,a.y,a.w,a.h);
+  ctx.fillStyle="#b8e69a";
+  ctx.fillRect(a.x,a.y,a.w,4);
+  if(a.goal){
+   ctx.fillStyle="white";
+   ctx.font="bold 20px Arial";
+   ctx.fillText("GOAL!",a.x+20,a.y-10);
+  }
+ });
+
+ // 캐릭터
+ ctx.fillStyle="#ffcc88";
+ ctx.fillRect(p.x,p.y,30,42);
+ ctx.fillStyle="#57301e";
+ ctx.fillRect(p.x,p.y,30,12);
+ ctx.fillStyle="#222";
+ ctx.fillRect(p.x+20,p.y+16,4,4);
+ ctx.fillStyle="#347cdb";
+ ctx.fillRect(p.x,p.y+24,30,18);
+ ctx.fillStyle="#333";
+ ctx.fillRect(p.x+3,p.y+39,9,5);
+ ctx.fillRect(p.x+19,p.y+39,9,5);
+
+ ctx.restore();
+}
+
+function win(){
+ if(won)return;
+ won=true;running=false;
+ const time=Math.floor((Date.now()-startTime)/1000);
+ document.getElementById("menu").style.display="flex";
+ document.getElementById("mapButtons").innerHTML="";
+ document.getElementById("menu").querySelector("h1").textContent="🎉 맵 클리어!";
+ document.getElementById("result").textContent=
+ map.name+" 클리어! 기록: "+time+"초";
+
+ const b=document.createElement("button");
+ b.textContent="다른 맵 선택";
+ b.onclick=()=>{
+  document.getElementById("menu").querySelector("h1").textContent="🍁 인내의 숲 월드";
+  document.getElementById("mapButtons").innerHTML="";
+  makeButtons();
+  b.remove();
+ };
+ document.getElementById("menu").appendChild(b);
+}
+
+function loop(){
+ if(!running)return;
+ update();
+ draw();
+ requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

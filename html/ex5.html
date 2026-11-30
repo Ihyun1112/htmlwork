@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        body{
+            padding: 0;
+            margin: 0;
+            background-color: rgba(177, 174, 174, 0.962);
+        }
+        .header{
+            border-radius: 10px;
+            display: flex;
+            background-color: black;
+            /* color: white; */
+            justify-content: space-between;
+        }
+        @media (max-width:100%){
+            .logo{
+                width: 30%;
+            }
+            .menu{
+                width: 30%;
+                justify-content: right;
+            }
+        }
+        @media (max-width:800px) {
+            .header{
+                flex-direction: column;
+            }
+            .logo{
+                width: auto;
+                justify-content: center;
+            }
+            .nav{
+                flex-direction: column;
+                align-items: center;
+            }
+            .menu{
+                width: auto;
+                flex-direction: row;
+                justify-content: center;
+            }
+            .menu-bar{
+                color: white
+            }
+        }
+        .logo{
+            display: flex;
+            align-items: center;  /* 아래의 태그를 세로 중앙정렬 */
+            /* justify-content: left; 아래의 태그를 가로 중앙정렬 */
+            /* width: 30%; */
+        }
+        
+        .nav{
+            display: flex;
+            list-style: none;
+            align-items: center;
+            padding: 0px;
+            gap: 30px;
+        }
+        .nav>li:hover{
+            font-weight: bold;
+            background-color: white;
+            color: black;
+            border-radius: 10px;
+            a{
+                color: black;
+            }
+        }
+
+        .menu{
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 10px;
+            padding: 0px;
+        }
+        .menu-bar{
+            display: none;
+        }
+        /* font관련 속성은 상속이 일어남. 하지만 a 태그를 별도 처리 */
+        .header{
+            color:white;
+        }
+        /* a태그는 text가 상속되지 않으며 별도로 설정해야한다. a:link, a:puple, a:visit */
+        a{
+            color:white;
+            text-decoration: none;
+        }
+        .fa-accusoft{
+            font-size: 50px;
+        }
+        
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <i class="fa-brands fa-accusoft"></i><div>MYOUNGJI</div>
+        </div>
+
+        <ul class="nav">
+            <li id="nav1">회사소개</li>
+            <li id="nav2">사업안내</li>
+            <li id="nav3">예약안내</li>
+            <li id="nav4">갤러리</li>
+            <li id="nav5"><a href="">게시판</a></li>
+        </ul>
+
+        <ul class="menu">
+            <li><i class="fa-solid fa-envelope"></i></li>
+            <li><i class="fa-solid fa-camera"></i></li>
+            <li><i class="fa-solid fa-user-plus"></i></li>
+        </ul>
+    </header>
+    <main></main>
+    <footer></footer>
+</body>
+</html>

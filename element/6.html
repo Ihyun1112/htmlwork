@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>필터처리</title>
+</head>
+<body>
+        <ul>
+            <li>검색 : <input type="text" name="" id="search"></li>
+            <li id="list"></li>
+        </ul>
+</body>
+<script>
+    const data=["우유","사과","바나나","오렌지","망고","사과 주스","바나나 주스","오렌지 주스","망고 주스"]
+    // let result = data.filter(item=>item.includes("우유"));
+    // console.log(result);
+    //문제점 : 수동입력처리이므로 프로그램 구현이 안된상태
+    /*
+        데이터가 여러개 있습니다.
+        입력창에 검색값을 입력하고 엔터를 누를 때(키보드를 다운할 때/이벤트)
+        데이터값을 필터하고 필터한 결과를 변수에 저장한다.
+        특정위치에 리스트로 화면에 표현한다.(ul li를 사용하여 표현하시오.)
+    */
+    const search = document.getElementById("search")
+    const list = document.getElementById("list")
+    search.addEventListener("keydown",function(e){
+        // console.log(e.key);
+        if(e.key === "Enter"){
+            // console.log(search.value)
+            // console.log(data.filter(item=>item.includes(search.value)))
+            list.textContent=data.filter(item=>item.includes(search.value))
+        }
+    })
+</script>
+</html>

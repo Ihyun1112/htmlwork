@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <div id="result"></div> -->
+    <script>
+        /*
+        xhttp = new XMLHttpRequest();
+        xhttp.open("GET","/js/book.json");
+        // book.json은 text파일, 응답받는 타입을 json으로 설정해서 오류
+        xhttp.responseType="text" //->json일 경우 응답받는 결과가 json으로 보내야한다
+        xhttp.send();
+        xhttp.onreadystatechange=function(){
+            console.log(xhttp.responseText);
+        }
+            */
+        /*
+        curl -X POST "https://api.exaone.ai/v1/chat/completions" 
+        -H "Authorization: Bearer sk-vnfNOqTEh-3R6ALJPM04i0y8xN5j0_PrRWkyUbBy1bU" 
+        -H "Content-Type: application/json" 
+        -d "{"model": "k-exaone_v2.5","messages": [{"role": "system","content":"당신은 간결하고 정확하게 답변하는 기술 어시스턴트입니다. 답변시 한글로 답변"},
+        {"role": "user","content": "ajax통신에 대해 설명해 주세요. 100자 이내 답변"}],
+        "max_tokens": 2048,"temperature": 0.7}"
+        */
+        
+        //보낼 객체 데이터(일반적으로는 payload)
+        const body={"model": "k-exaone_v2.5","messages": [{"role": "system","content":"당신은 간결하고 정확하게 답변하는 기술 어시스턴트입니다. 답변시 한글로 답변"},
+        {"role": "user","content": "ajax통신에 대해 설명해 주세요. 100자 이내 답변"}],
+        "max_tokens": 2048,"temperature": 0.7};
+        
+        apikey="sk-vnfNOqTEh-3R6ALJPM04i0y8xN5j0_PrRWkyUbBy1bU"
+        xhttp = new XMLHttpRequest();
+        xhttp.open("POST","http://127.0.0.1:3000/api/chat",true); //proxy 서버에 접속
+        xhttp.setRequestHeader("Authorization",`Bearer ${apikey}`);
+        xhttp.setRequestHeader("Content-Type","application/json");
+        // xhttp.responseType="text"
+        // body를 문자열화 시킴
+        xhttp.send(JSON.stringify(body));
+        // send 하고 받을 때 실행
+        xhttp.onload=function(){
+            console.log(xhttp.responseText);
+            //문자열로 전달받은 json을 객체로 변환해야 접근이 편하다
+            obj=JSON.parse(xhttp.responseText); //parse 함수는 객체로 변경해주는 역할을 하며 접근성의 편의성
+            console.log(obj.choices[0]["message"]["content"]);
+            console.log(obj.choices[0].message.content);
+            //사용자가 활용할 수 있도록 사용
+            /*
+            document.getElementById("result").innerText=obj.choices[0].message.content;
+            document.getElementById("result").style.border="1px solid gray";
+            document.getElementById("result").style.borderRadius="10px";
+            */
+
+            //body 안에는 아무것도 없는 상태에서 있는 상태로 변환
+            // 객체 새로고침되는 경우 const로 변경하지 못하게 변수 처리해야함.
+            const body=document.querySelector("body");
+            div=document.createElement("div");
+            div.innerText=obj.choices[0].message.content.trim();
+            div.style.border="2px solid gray";
+            div.style.borderRadius="10px";
+            body.appendChild(div);
+        }
+        /*
+        xhttp.onreadystatechange=function(){
+            console.log(xhttp.responseText);
+        }
+        */
+    </script>
+</body>
+</html>

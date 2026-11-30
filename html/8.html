@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        ul{
+            list-style: none;
+            padding: 0px;
+            margin: 0px;
+            /* display가 flex는 하위 속성(태그)에 대해 설정이 적용 */
+            display: flex;
+            justify-content:space-between;
+            flex-direction: column;
+            /* li태그에 적용되며 크기 inline속성 
+            justify, item은 태그를 조절한다(상위태그설정)*/
+            /* align-items: center; */
+        }
+        li{
+            border: 1px solid gray;
+            padding: 12px 8px;
+            /* 텍스트 정렬은 자신의 태그에서 설정 */
+            text-align: center;
+        }
+        li:hover{
+            background-color: gray;
+            color: white;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <p></p>
+    <div style="border: 1px solid red">
+        <ul style="border: 1px solid blue">
+            <li>학교소개</li>
+            <li>학습안내</li>
+            <li>방과후안내</li>
+            <li>게시판</li>
+        </ul>
+    </div>
+</body>
+</html>

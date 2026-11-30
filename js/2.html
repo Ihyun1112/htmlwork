@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="div1" class="div1" name="div1" onclick="" 
+    style="border: 1px solid red; background-color: aqua;">
+    </div>
+    <input type="text" name="" id="id" value="honggildong" readonly><br>
+    <input type="text" name="" id="id" value="honggildong" disabled><br>
+    <script>
+        // document.getElementsByClassName();
+        // document.getElementsByName();
+        obj=document.getElementById("div1");
+        obj.textContent="div에 입력";
+        obj.innerText="<h1>div에 text입력<h1>";
+        obj.innerHTML="<h1>div에 html입력<h1>";
+        obj.style.border="5px solid blue";
+        obj.style.color="yellow";
+        obj.style.backgroundColor="navy";
+        obj.onclick = () => {
+            location.href = "https://naver.com";
+        };
+        obj.hidden=false;
+        obj.readOnly=true; //주의사항은 반드시 대문자 확인
+        obj.disable=true;
+
+        arrobj=document.getElementsByTagName("html");
+        console.log(arrobj);
+        
+        //tagname으로 엘리먼트를 가져올 때 ElementCollection:배열
+        for(i=0; i<arrobj.length; i++){
+            console.log(arrobj[i])
+        }
+        //nodelist의 집합
+        arrobj2=document.querySelectorAll("html");
+        console.log(arrobj2)
+
+        for(i=0; i<arrobj2.length; i++){
+            console.log(arrobj2[i])
+        }
+        //차이점은 반복문종류:for, for ..of, forEach() 3개 종류
+        //nodelist는 모두 사용가능, collection은 forEach 사용불가
+    </script>
+</body>
+</html>

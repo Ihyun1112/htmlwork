@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        header, footer{
+            height: 100px;
+            background-color: navy;
+            color: white;
+        }
+        main{
+            height: 500px;
+            background-color: white;
+        }
+        header ul{
+            list-style: none;
+            padding: 0;
+            display: flex;
+            justify-content: space-around;
+        }
+        header li {
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li>홈</li>
+                <li>로그인</li>
+                <li>회원가입</li>
+                <li>게시판</li>
+            </ul>
+        </nav>
+    </header>
+    <main>여기에는 네비게이션을 클릭할 화면 위치</main>
+    <footer>홈페이지 정보</footer>
+    <script>
+        // querySelector는 아이디, 클래스, 태그를 선택할 수 있지만 처음 태그만 선택된다.
+        /*
+        li=document.querySelector("header li")
+        console.log(li);
+        */
+
+        //querySelectorAll은 한개 이상의 모든 태그를 배열로 리턴하는 함수
+        lis=document.querySelectorAll("header li");
+        console.log(lis);
+        lis.forEach(element => {
+                console.log(element.textContent)
+        });
+
+        //이벤트 등록
+        lis.forEach(element => {
+                element.addEventListener("click", function(e){
+                    console.log(element.textContent);
+                    console.log((e.target.textContent));
+                    //내가 할 사항(li를 클릭할 때 -> textContent 확인하고
+                    // -> ajax통신을 이용하여 textContent의 값과 일치하는 페이지를 확인하고 로드한후
+                    // -> responseText 결과값을 main 태그의 공간에 해당값을 삽입한다
+                    // .)
+                });
+        });
+    </script>
+
+        <div class="wrap">
+        <h2>🤖 텍스트 스트리밍 테스트</h2>
+        <textarea id="question"
+        placeholder="질문을 입력하세요."></textarea>
+        <br>
+        <button onclick="sendQuestion()">질문하기</button>
+        <div id="result" class="result"></div>
+    </div>
+</body>
+</html>

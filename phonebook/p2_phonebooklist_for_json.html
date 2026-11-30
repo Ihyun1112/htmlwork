@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* * { border:1px solid red} */
+        .wrap{
+            display: flex;
+            justify-content: space-between;
+        }
+        .pic > img{
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid black;
+        }
+        .content {
+            display:flex;
+            flex-direction: column;
+        }
+        .pic{width:auto}
+        .content{width:100%}
+        .arrow{width:5%}
+
+        .content{
+            justify-content: center;
+        }
+
+        .arrow{
+            display: flex;
+            /* flex-direction: column; */
+            justify-content: center;
+            align-items: center;
+        }
+        .content{
+            padding-left: 10px;
+        }
+        .content > span{
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        //데이터를 준비(json-xmlhttpRequest객체 활용)
+        xhttp=new XMLHttpRequest();
+        xhttp.open("get","/phonebook/phonebook.json");
+        xhttp.send();
+        xhttp.onload=function(){
+            data=xhttp.responseText; //수신데이터
+            console.log(data)
+            //수신데이터를 객체로 변경
+            obj = JSON.parse(data);
+            console.log(obj)
+
+        //백쿼터를 사용하여 줄바꿈 문자열로 처리하고 해당문자는 폰북리스트의 1개 영역을 구현한 사항
+            const body=document.querySelector("body");
+            //  pb문자열을 5번반복
+            for(var i=0; i<obj.length; i++){
+                const name=obj[i]["name"];
+                const tel=obj[i]["tel"];
+                console.log(name,tel);
+                const pb=`
+                <div class="wrap">
+                <div class="pic"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfcuJDReOYJ2D3yYUrVC_uOvVYX6yhcNxYv6cKecdMKw&s=10" alt="사진" width="100px" height="100px"></div>
+                <div class="content"><span>${name}</span><span>${tel}</span></div>
+                <div class="arrow"><span>&lt;</span></div>
+                </div>`
+                body.innerHTML += pb+"<hr>";
+            }
+        }
+    </script>
+</body>
+</html>

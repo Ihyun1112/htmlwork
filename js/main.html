@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>텍스트 스트리밍</title>
+
+<style>
+    .wrap {
+        max-width: 850px;
+        margin: 40px auto;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+        background: #f5f6fa;
+    }
+
+    .wrap h2 {
+        color: #333;
+    }
+
+    .wrap textarea {
+        width: 100%;
+        height: 90px;
+        padding: 12px;
+        box-sizing: border-box;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+    }
+
+    .wrap button {
+        padding: 12px 25px;
+        margin-top: 10px;
+        background: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    .wrap .result {
+        margin-top: 20px;
+        padding: 25px;
+        min-height: 350px;
+        background: white;
+        border-radius: 8px;
+        white-space: pre-wrap;
+        line-height: 1.8;
+        font-size: 15px;
+    }
+</style>
+</head>
+<body>
+    <div class="wrap">
+        <h2>🤖 텍스트 스트리밍 테스트</h2>
+        <textarea id="question"
+        placeholder="질문을 입력하세요."></textarea>
+        <br>
+        <button onclick="sendQuestion()">질문하기</button>
+        <div id="result" class="result"></div>
+    </div>
+    <script>
+    </script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* flex 기본은 100% px처리를 할 경우 크기 고정 */
+        .wrap{
+            display:flex;
+            width: 230px;
+            border: 1px solid red;
+        }
+        .input{
+            width: 300px;
+        }
+        .wrap>input[type="submit"]{
+            width: 50px;
+        }
+    </style>
+</head>
+<body>
+    <form method="get" action="/login_proc.html">
+    <fieldset>
+        <legend>로그인(get)</legend>
+        <label for="id">아이디</label>
+        <input type="text" name="id" id="id" placeholder="아이디입력">
+        <p></p>
+        <label for="password">패스워드</label>
+        <input type="text" name="password" id="password" placeholder="비밀번호입력">
+        <p></p>
+        <input type="submit" value="로그인">
+    </fieldset>
+     </form>
+
+    <form method="post" action="/login_proc.html">
+    <fieldset>
+        <legend>로그인(post)</legend>
+        <div class="wrap">
+        <div class="input">
+        <input type="text" name="id" id="id" placeholder="아이디입력">
+        <input type="text" name="password" id="password" placeholder="비밀번호입력">
+        </div>  
+        <input type="submit" value="로그인">
+        </div>
+    </fieldset>
+     </form>
+
+     <style>
+        .wrap2{
+            display: flex;
+        }
+        /* 하위태그가 80%일 때 상위 태그를 100%로 둘 때의 80%다. */
+        .input2{width: 80%;}
+        .input2 > input{
+            width: 98%;
+        }
+        .wrap2 > input[type="submit"]{
+            width: 15%
+        }
+     </style>
+    <form method="post" action="/login_proc.html">
+    <fieldset>
+        <legend>로그인(post)</legend>
+        <div class="wrap2" class="main_loginwrap">
+            <div class="input2">
+            <input type="text" name="id" id="id" placeholder="아이디입력">
+            <input type="text" name="password" id="password" placeholder="비밀번호입력">
+            </div>  
+        <input type="submit" value="로그인">
+        </div>
+    </fieldset>
+     </form>
+</body>
+</html>

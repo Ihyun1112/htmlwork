@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* *{border: 1px solid red} */
+        /* html,body{width: 100%;} */
+        html{
+            background-color: white;
+        }
+        body{
+            margin: 0% 25% 0% 25%;
+            padding: 0; 
+        }
+        header,main{
+            /* min-width: 100%; */
+            background-color: rgb(212, 212, 212);
+        }
+        section{
+            /* height: 20%; */
+            margin: 0px 15px 0px 15px;
+            padding-top: 10px;
+        }
+        .title{
+            background-color: rgb(53, 53, 88);
+            border-radius: 10px;
+            color: white;
+            display: flex;
+            justify-content: center;
+            position: relative;
+            /* width: 100%; */
+        }
+        .title > .add{
+            width: 30px;
+            height: 30px;
+            border-radius: 100%;
+            background-color: blue;
+            color: white;   
+            text-align: center;
+            font-size: 20px;
+            margin: 9%;
+            position: absolute;
+            right: 0px;
+            bottom: 0px;
+        }
+        #search{
+            width: 90%;
+            height: 25px;
+            margin: 10px;
+            margin-left: 4%;
+            position: relative;
+        }
+        .icon{
+            position: absolute;
+        }
+        hr{
+            margin: 0;
+        }
+        .wrap{
+            display: flex;
+            justify-content: space-between;
+            background-color: white;
+            border: 1px solid black;
+            margin: 0px 15px 0px 15px;
+        }
+        .pic > img{
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1px solid black;
+        }
+        .content {
+            display:flex;
+            flex-direction: column;
+        }
+        .pic{width:auto}
+        .content{width:100%}
+        .arrow{width:5%}
+
+        .content{
+            justify-content: center;
+        }
+
+        .arrow{
+            display: flex;
+            /* flex-direction: column; */
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+        }
+        .content{
+            padding-left: 10px;
+        }
+        .content > span{
+            margin-bottom: 10px;
+        }
+        .tag{
+            position: relative;
+            border:1px solid black;
+            background-color: rgb(237, 237, 237);
+            margin: 0px 15px 0px 15px;
+        }
+        .scroll{
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            right: 25%;
+            gap:10px;
+            font-size: 10px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <section>
+        <div class="title">
+            <h1 class="T1">Contants</h1>
+            <h1 class="add">+</h1>
+        </div>
+        <div class="inputbox">
+            <div><input type="text" id="search" placeholder="search"></div>
+            <span class="icon">돋보기</span>
+        <span class="scroll">
+            <span>A</span>
+            <span>A</span>
+            <span>B</span>
+            <span>C</span>
+            <span>D</span>
+            <span>E</span>
+            <span>F</span>
+            <span>G</span>
+            <span>H</span>
+            <span>I</span>
+            <span>J</span>
+            <span>K</span>
+            <span>N</span>
+            <span>M</span>
+            <span>L</span>
+            <span>O</span>
+            <span>P</span>
+            <span>Q</span>
+            <span>R</span>
+            <span>S</span>
+            <span>T</span>
+            <span>U</span>
+            <span>V</span>
+            <span>W</span>
+            <span>X</span>
+            <span>Y</span>
+            <span>Z</span>
+        </span> 
+        </section>
+    </header>
+    <main></main>
+    <footer></footer>
+    <script>
+        //데이터를 준비(json-xmlhttpRequest객체 활용)
+        xhttp=new XMLHttpRequest();
+        xhttp.open("get","/phonebook/phonebook.json");
+        xhttp.send();
+        xhttp.onload=function(){
+            data=xhttp.responseText; //수신데이터
+            console.log(data)
+            //수신데이터를 객체로 변경
+            obj = JSON.parse(data);
+            console.log(obj)
+
+        //백쿼터를 사용하여 줄바꿈 문자열로 처리하고 해당문자는 폰북리스트의 1개 영역을 구현한 사항
+            const main=document.querySelector("main");
+            //  pb문자열을 5번반복
+            main.innerHTML += `<div class="tag">A</div>`;
+            for(var i=0; i<2; i++){
+                const name=obj[i]["name"];
+                const tel=obj[i]["tel"];
+                console.log(name,tel);
+                const pb=`
+                <div class="wrap">
+                <div class="pic"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfcuJDReOYJ2D3yYUrVC_uOvVYX6yhcNxYv6cKecdMKw&s=10" alt="사진" width="100px" height="100px"></div>
+                <div class="content"><span>${name}</span><span>${tel}</span></div>
+                <div class="arrow"><span>&gt;</span></div>
+                </div>`
+                main.innerHTML += pb+"<hr>";
+            }
+                main.innerHTML += `<div class="tag">B</div>`
+            for(var i=2; i<obj.length; i++){
+                const name=obj[i]["name"];
+                const tel=obj[i]["tel"];
+                console.log(name,tel);
+                const pb=`
+                <div class="wrap">
+                <div class="pic"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfcuJDReOYJ2D3yYUrVC_uOvVYX6yhcNxYv6cKecdMKw&s=10" alt="사진" width="100px" height="100px"></div>
+                <div class="content"><span>${name}</span><span>${tel}</span></div>
+                <div class="arrow"><span>&gt;</span></div>
+                </div>`
+                main.innerHTML += pb+"<hr>";
+            }
+            main.innerHTML += "<div class='tag'>c</div>";
+        }
+    </script>
+</body>
+</html>

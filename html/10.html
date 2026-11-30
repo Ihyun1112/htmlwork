@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 미디어 커리 */
+        body{
+            background-color: white;
+            font-size: 20px;
+        }
+        ul{
+            list-style: none;
+            padding: 0px;
+            margin: 0px;
+            /* display가 flex는 하위 속성(태그)에 대해 설정이 적용 */
+            display: flex;
+            justify-content:space-between;
+            /* li태그에 적용되며 크기 inline속성 
+            justify, item은 태그를 조절한다(상위태그설정)*/
+            /* align-items: center; */
+        }
+        li{
+            border: 1px solid gray;
+            padding: 12px 8px;
+            /* 텍스트 정렬은 자신의 태그에서 설정 */
+            text-align: center;
+        }
+        /* li:hover{
+            background-color: gray;
+            color: white;
+        } */
+        /* flex-direction:colum */
+        @media(max-width:1024px){
+            body{
+                background-color: lightgray;
+                font-size: 40px;
+            }
+            ul{
+                flex-direction: row;
+            }
+        }
+        /* flex-direction:colum */
+        @media(max-width:768px){
+            body{
+                background-color: rgb(235, 139, 139);
+                font-size: 60px;
+            }
+            ul{
+                flex-direction: column;
+            }            
+        }
+        /* @media(max-width:480px){
+            body{
+                background-color: green;
+                font-size: 80px;
+            }            
+        } */
+    </style>
+</head>
+<body>
+    <div>
+        <ul>
+            <li>학교소개</li>
+            <li>학습안내</li>
+            <li>방과후안내</li>
+            <li>게시판</li>
+        </ul>
+    </div>
+</body>
+</html>

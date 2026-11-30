@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<body>
+       <header class="index_header">
+        <div class="logo" onclick="location.href='/'">
+            <i class="fa-brands fa-accusoft"></i><div>MYOUNGJI</div>
+        </div>
+
+        <ul class="nav">
+            <li id="nav1">회사소개</li>
+            <li id="nav2">사업안내</li>
+            <li id="nav3">예약안내</li>
+            <li id="nav4">갤러리</li>
+            <li id="nav5"><a href="">게시판</a></li>
+        </ul>
+
+        <ul class="menu">
+            <li><i class="fa-solid fa-envelope"></i></li>
+            <li><i class="fa-solid fa-camera"></i></li>
+            <li><a href="login.html"><i class="fa-solid fa-user-plus"></i></a></li>
+        </ul>
+    </header>
+    <main class="login_main">
+        <form action="login.proc.html" method="post">
+    <div id="login_wrap">
+        <h3>Login</h3>
+        <p>
+            <ul class="loginbox">
+                <li><input type="email" name="email" id="email" placeholder="Email"></li>
+                <li><input type="password" name="password" id="password" placeholder="Password"></li>
+                <li><input type="checkbox" name="idsave" id="idsave">아이디 저장하기 
+                    <span><a href="member.html">회원가입</a></span>
+                </li>
+                <li><input type="submit" value="Login"></li>
+            </ul>
+        </p>
+    </div>
+    </form>
+    </main>
+    <footer class ="footer">
+    <p>MY COMPANY</p>
+    <p>주소: 수원시 영통구 | 대표전화:02-123-4567</p>
+    <p>이메일: contact@mycompany.com</p>
+    <p>@2026 MY COMPANY. All Right Reserved</p>
+    </footer>
+
+</body>
+</html>

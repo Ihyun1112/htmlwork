@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 전역변수 */
+        :root{
+            --font-size:16px;
+            --text-color: #333333;
+            --bg-color: #f5f5fa;
+        }
+        /* 기본 초기화 */
+        *{box-sizing: border-box;}
+
+        h1,h2,h3,h3,h4,h5,h6{
+            margin-top: 0px;
+        }
+        body{
+            margin:0px;
+            font-family: Arial, Helvetica, sans-serif;
+            FONT-SIZE: var(--font-size);
+            color: var(--text-color);
+            background: var(--bg-color);
+        }
+        .header,.main,.footer{
+            padding-bottom: 20px;
+        }
+        .header{
+            background-color: rgb(24, 24, 104);
+        }
+        .header > h2{
+            color : white;
+        }
+        /* main 태그 */
+        .menu {
+            /* flex로 만들어줘야함 */
+            display: flex;
+            margin-bottom: 20px;
+            gap: 40px;
+        }
+        .menu> a{
+            /* 밑줄 제거 */
+            text-decoration: none;
+            color:inherit;
+        }
+        .cards {
+            display: flex;
+            /*margin: 10px;*/
+            gap:20px;
+        }
+        .card {
+            min-width: 200px;
+            border: 1px solid black;
+            border-radius: 10px;
+            text-align: left;
+            padding: 10px;
+        }
+        button{
+            cursor: pointer;
+            border: none;
+            color:white;
+            background-color: blue;
+        }
+        button:hover{
+            opacity: 0.5;
+        }
+        .serch{
+            margin-top: 10px;
+        }
+        .footer{
+            background-color: rgb(24, 24, 104);
+            color: white;
+            text-align:center;
+            margin:0px;
+        }   
+        .footer> h6 {
+            margin-bottom: 0px;
+        }
+        body{
+            min-height: 100vh;
+            display: flex;
+            /* column이면 header,main,footer를 열로 정렬
+               row면 header,main,footer를 행으로 정렬 */
+            flex-direction: column;
+        }
+        .main{
+            flex:1;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h2>MY COMPANY</h2>
+    </header>
+
+    <main class="main">
+        <nav class="menu">
+            <a href="#">홈</a>
+            <a href="#">공지사항</a>
+            <a href="#">자료실</a>
+            <a href="#">고객센터</a>
+        </nav>
+
+            <h1>관리 대시보드</h1>
+            <p>업무 현황을 확인하는 페이지 입니다</p>
+
+    <!-- 옆으로 나열 inline x flex o -->
+    <section class="cards">
+
+        <article class ="card">
+            <h2>회원수</h2>
+            <h2>1,250명</h2>
+            <button>상세보기</button>
+        </article>
+
+        <article class ="card">
+            <h2>게시글</h2>
+            <h2>350건</h2>
+            <button>상세보기</button>
+        </article>
+
+        <article class ="card">
+            <h2>문의사항</h2>
+            <h2>25건</h2>
+            <button>상세보기</button>
+        </article>
+    </section>
+    
+    <div class="serch">
+        <h2>회원검색</h2>
+        <input type="text" placeholder="회원이름을 입력하세요.">
+        <button>검색</button>
+    </div>
+</main>
+    <footer class="footer">
+        <h6>MY COMPANY</h6>
+        <h6>주소:서울시 마포구 | 대표전화:02-123-4567</h6>
+        <h6>이메일:contact@mycompany.com</h6>
+        <h6>@2026 MY COMPANY.All Right Reserved</h6>
+    </footer>
+    
+</body>
+</html>

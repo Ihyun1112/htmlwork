@@ -1,0 +1,288 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Document</title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+        <style>
+            /* 전 코드 참조함 */
+             *{box-sizing: border-box;}
+
+            body{
+                background: white;
+                color: black;
+            }
+            /* mainlink */
+            .mainlink{
+                display:flex;
+                flex-direction: row;
+                justify-content: space-between;
+                height: 30px;
+            }
+            .link,.user{
+                /* border: 1px solid blue; */
+                margin: 0px;
+                padding: 0px;
+                gap: 10px;
+                /* 전 코드 참조함 */
+                list-style: none;
+                display:flex;
+            }
+            .link>li{
+                /* border: 1px solid red; */
+                cursor: pointer;
+            }
+            .user>li{
+                cursor: pointer;
+            }
+            .user>.uMessage:hover{
+                background-color: rgb(45, 140, 249);
+                color: aliceblue;
+                border: 3px solid rgb(45, 140, 249);
+                border-radius: 10px;
+                cursor: pointer;
+            }
+
+            /* subtitle */
+            .subtitle {
+                display: flex;
+                gap: 10px;
+            }
+            .subName, img{
+                cursor: pointer;
+            }
+            .fsubName{
+                font-size: 20px;
+                display: flex;
+            }
+            .fsubName > h3{
+                margin: 0px;
+            }
+            .subName > h3{
+                margin: 0px;
+            }
+            
+            /* menu */
+            .menu{
+                list-style: none;
+                display: flex;
+                justify-content: space-around;
+                background-color: rgb(45, 140, 249);
+                height: 50px;
+                font-size: 18px;
+                /* 전 코드 참조 */
+                font-weight: bold;
+                /* 전 코드 참조 */
+                align-items: center;
+            }
+            /* .menu > nav> a> .mIM:hover{
+                color: aquamarine;
+                .jubos > ul{
+                    display: none;
+                }
+            } */
+            nav,.search-box{
+                display: flex;
+            }
+            .menu > nav > a {
+                align-items: center;
+                color:aliceblue;
+            }
+
+            .menu > .search-box >input{
+                padding: 0px;
+                border-radius: 10px; 
+                border:none;
+                height: 23px;
+            }
+
+            /*jubos */
+            .jubos{
+                display: flex;
+                list-style: none;
+                /* 정보 2줄 이든 몇줄이 되든 밑으로 내리게 만들기부터 시작 */
+                /* 기본이 row */
+                /* flex-direction: row; */
+                justify-content: space-between;
+            } 
+            .jubos >li{
+                border: 1px solid black;
+                min-width: 150px;
+                height: 100px;
+                padding-top: 18px;
+                text-align: center;
+                box-shadow: 5px 5px 1px rgb(167, 164, 164);
+            }
+            .jubos > li:hover{
+                /* opacity: 0.6; */
+                cursor: pointer;
+                background-color: rgb(45, 140, 249);
+                color:aliceblue;
+            }
+            /* 줄 바꾸기 코드 gpt 참조 */
+            .jubos >.line-break1{
+                border: none;
+                width: 0px;
+                height: 10px;    
+                padding: 0px;
+                margin: 0px;
+            }
+            .jubos >.line-break2{
+                border: none;
+                width: 0px;
+                height: 10px;    
+                padding: 0px;
+                margin: 0px;
+            }
+        @media(max-width:3000px){
+            body{
+                /* background-color: rgb(235, 139, 139); */
+            }
+            .jubos{
+                flex-wrap: wrap;
+            }
+            ul> .line-break1{
+                display:flex;
+                flex-basis: 100%;
+            }
+            ul> .line-break2{
+                /* 안보이게 하기 gpt 참조*/
+                display: none;
+                /* flex-basis: 0%; */
+            }
+        }
+        @media(max-width:1024px){
+            body{
+                /* background-color: greenyellow; */
+            }
+            .jubos{
+                flex-wrap: wrap;
+            }
+            ul> .line-break1{
+                 /* flex-basis: 0%; */
+                display: none;
+            }
+            ul> .line-break2{
+                display:flex;
+                flex-basis: 100%;
+            }
+        }
+        /* @media(max-width:512px){
+            body{
+                background-color: skyblue;
+            }
+            .jubos{
+                flex-wrap: wrap;
+                overflow: hidden;
+                white-space: nowrap;
+            }
+            ul> .line-break1{
+                display: none;
+            }
+            ul> .line-break2{
+                display:flex;
+                flex-basis: 100%;
+            }
+        } */
+
+        </style>
+    </head>
+        <section class="mainlink">
+            <ul class="link">
+                <li style="color: rgb(45, 140, 249); font-weight: bold;">마포구청</li>
+                <li>보건소</li>
+                <li>평생학습포털</li>
+                <li>동주민센터</li>
+                <li>문화관광</li>
+                <li>마포청년정보</li>
+                <li>고육의 달</li>
+                <li>마포구의회</li>
+            </ul>
+
+            <ul class="user" style="gap: 10px;">
+                <li class="uMessage"><i class="fa-solid fa-comment"></i>구정소식 문자알림</li>
+                <li><i class="fa-solid fa-lock"></i> 로그인</li>
+                <li><i class="fa-solid fa-user"></i>마이페이지</li>
+                <li><i class="fa-solid fa-globe"></i>언어선택</li>
+            </ul>
+
+        </section>
+        
+        <section class="subtitle">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStzfOQcSwwv8YUkjgqal2KJyjHs_xSJwFJPcOcz7PA9w4SKjhjgh92EVnR&s=10" alt="mapo">
+            <div class="subName">
+                <div class="fsubName">
+                    <h3>다시뛰는</h3>
+                    <!-- 공백 1개 띄어쓰기 -->
+                    &nbsp
+                    <h3 style="color:rgb(45, 140, 249);">마포!</h3>
+                </div>
+                    <h3>함께하는 미래</h3>
+                    <!-- <h3>
+                        /* 전 코드 참조함 */
+                        다시뛰는 마포!<br>
+                        함께하는 미래<br>
+                    </h3> -->
+            </div>
+        </section>
+
+        <section class="menu">
+            <nav>
+                <a href="#">
+                    <ul>전자민원창구</ul>
+                </a>
+                <a href="#">
+                    <ul>소통과 참여</ul>
+                </a>
+                <a href="#">
+                    <ul>열린행정</ul>
+                </a>
+                <a href="#">
+                    <ul>마포구 소개</ul>
+                </a>
+                <a href="#">
+                    <ul class="mIM">분야별 정보</ul>
+                </a>
+            </nav>
+            <div class="search-box">
+                <input type="text" name="">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </div>
+        </section>
+
+            <ul class="jubos">
+                <li class="j1"><i class="fa-solid fa-wheelchair" style="font-size: 40px;"></i><br>사회복지</li>
+                <li class="j2"><i class="fa-solid fa-lightbulb" style="font-size: 40px;"></i><br>안전마포</li>
+                <li class="j3"><i class="fa-solid fa-piggy-bank" style="font-size: 40px;"></i><br>일자리/경제</li>
+                <li class="j4"><i class="fa-solid fa-users" style="font-size: 40px;"></i><br>교육/생활체육</li><div class="line-break2"></div>
+                <li class="j5"><i class="fa-solid fa-square-parking" style="font-size: 40px;"></i><br>교통/주차</li><div class="line-break1"></div>
+                <li class="j6"><i class="fa-solid fa-seedling" style="font-size: 40px;"></i><br>환경/재활용</li>
+                <li class="j7"><i class="fa-solid fa-building-user" style="font-size: 40px;"></i><br>건축/부동산</li>
+                <li class="j8"><i class="fa-solid fa-paw" style="font-size: 40px;"></i><br>동물복지</li><div class="line-break2"></div>
+                <li class="j9"><i class="fa-solid fa-stethoscope" style="font-size: 40px;"></i><br>건강정보</li>
+                <li class="j10"><i class="fa-solid fa-children" style="font-size: 40px;"></i><br>아동친화도시</li><div class="line-break1"></div>
+                <li class="j11"><i class="fa-solid fa-school" style="font-size: 40px;"></i><br>
+                                베이비시터하우스<br>
+                                어린이집<br></li>
+                <div style="border: none; width: 150px;"></div> 
+            </ul>
+
+            <style>
+                img{
+                    width: 100px;
+                    height: 50px;
+                }
+
+                .search-box{
+                    position: relative;
+                }
+                .search-box > i{
+                    position: absolute;
+                    color: black;
+                    top: 5px;
+                    left: 145px;
+                }
+            </style>
+    </body>
+    </html>

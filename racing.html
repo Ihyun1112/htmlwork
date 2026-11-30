@@ -1,0 +1,466 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEON TETRIS</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#08091a;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+h1{
+ color:#00eaff;
+ text-shadow:0 0 15px #00eaff;
+ margin:15px;
+}
+.game{
+ display:flex;justify-content:center;
+ align-items:flex-start;gap:15px;
+ margin:10px auto;
+}
+canvas{
+ background:#101329;
+ border:3px solid #00eaff;
+ box-shadow:0 0 20px #0077ff;
+ border-radius:5px;
+}
+#board{width:min(65vw,300px);height:auto}
+.side{
+ width:110px;text-align:center;
+}
+.side canvas{
+ width:100px;height:100px;
+ border:2px solid #ff35cf;
+ box-shadow:0 0 15px #ff35cf;
+}
+.stat{
+ background:#171a39;
+ padding:10px 3px;
+ border-radius:8px;
+ margin:8px 0;
+ color:#00eaff;
+ font-size:13px;
+}
+.stat b{display:block;font-size:21px;color:white}
+button{
+ background:#172a55;color:white;
+ border:1px solid #00eaff;
+ border-radius:8px;
+ padding:12px;
+ margin:4px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:active{background:#00aaff}
+.controls{
+ max-width:330px;
+ margin:auto;
+}
+.controls button{
+ width:65px;height:52px;
+}
+#drop{background:#c4008e}
+#start{background:#007baf}
+</style>
+</head>
+<body>
+
+<h1>⚡ NEON TETRIS ⚡</h1>
+
+<div class="game">
+ <canvas id="board" width="300" height="600"></canvas>
+
+ <div class="side">
+  <div class="stat">SCORE<b id="score">0</b></div>
+  <div class="stat">LEVEL<b id="level">1</b></div>
+  <div class="stat">LINES<b id="lines">0</b></div>
+  <p>NEXT BLOCK</p>
+  <canvas id="next" width="120" height="120"></canvas>
+  <div class="stat">STATUS<b id="status">READY</b></div>
+ </div>
+</div>
+
+<div>
+ <button id="start" onclick="startGame()">START</button>
+ <button onclick="togglePause()">PAUSE</button>
+ <button onclick="startGame()">RESTART</button>
+</div>
+
+<div class="controls">
+ <button onclick="move(-1)">◀</button>
+ <button onclick="rotate()">↻</button>
+ <button onclick="move(1)">▶</button>
+ <br>
+ <button onclick="softDrop()">▼</button>
+ <button id="drop" onclick="hardDrop()">HARD DROP</button>
+</div>
+
+<p style="color:#888;font-size:12px">
+키보드: ← → 이동 / ↑ 회전 / ↓ 빠르게 / Space 즉시 낙하
+</p>
+
+<script>
+const canvas=document.getElementById("board");
+const ctx=canvas.getContext("2d");
+const nextCanvas=document.getElementById("next");
+const nctx=nextCanvas.getContext("2d");
+
+const COLS=10,ROWS=20,SIZE=30;
+
+const colors=[
+ null,
+ "#00eaff",
+ "#287bff",
+ "#ff9d22",
+ "#ffe600",
+ "#ad35ff",
+ "#40ff75",
+ "#ff357a"
+];
+
+const shapes=[
+ [],
+ [[1,1,1,1]],
+ [[2,0,0],[2,2,2]],
+ [[0,0,3],[3,3,3]],
+ [[4,4],[4,4]],
+ [[0,5,5],[5,5,0]],
+ [[0,6,0],[6,6,6]],
+ [[7,7,0],[0,7,7]]
+];
+
+let board;
+let piece;
+let nextPiece;
+let score=0;
+let lines=0;
+let level=1;
+let playing=false;
+let paused=false;
+let gameOver=false;
+let dropCounter=0;
+let lastTime=0;
+let dropInterval=800;
+let animationId=null;
+
+function randomPiece(){
+ const id=1+Math.floor(Math.random()*7);
+ return {
+  matrix:shapes[id].map(row=>row.slice()),
+  color:id,
+  x:3,y:0
+ };
+}
+
+function createBoard(){
+ return Array.from({length:ROWS},()=>Array(COLS).fill(0));
+}
+
+function drawBlock(x,y,color,context=ctx,size=SIZE){
+ context.fillStyle=color;
+ context.fillRect(x*size,y*size,size-1,size-1);
+
+ context.fillStyle="rgba(255,255,255,0.25)";
+ context.fillRect(x*size+3,y*size+3,size-7,3);
+
+ context.strokeStyle="rgba(0,0,0,0.5)";
+ context.strokeRect(x*size,y*size,size-1,size-1);
+}
+
+function drawBoard(){
+ ctx.clearRect(0,0,300,600);
+
+ ctx.fillStyle="#101329";
+ ctx.fillRect(0,0,300,600);
+
+ for(let y=0;y<ROWS;y++){
+  for(let x=0;x<COLS;x++){
+   if(board[y][x]){
+    drawBlock(x,y,colors[board[y][x]]);
+   }else{
+    ctx.strokeStyle="#202642";
+    ctx.strokeRect(x*SIZE,y*SIZE,SIZE,SIZE);
+   }
+  }
+ }
+
+ if(piece){
+  piece.matrix.forEach((row,y)=>{
+   row.forEach((value,x)=>{
+    if(value){
+     drawBlock(
+      piece.x+x,
+      piece.y+y,
+      colors[piece.color]
+     );
+    }
+   });
+  });
+ }
+}
+
+function drawNext(){
+ nctx.clearRect(0,0,120,120);
+ nctx.fillStyle="#101329";
+ nctx.fillRect(0,0,120,120);
+
+ const matrix=nextPiece.matrix;
+ const size=24;
+ const ox=(120-matrix[0].length*size)/2;
+ const oy=(120-matrix.length*size)/2;
+
+ matrix.forEach((row,y)=>{
+  row.forEach((v,x)=>{
+   if(v){
+    nctx.fillStyle=colors[nextPiece.color];
+    nctx.fillRect(
+     ox+x*size,oy+y*size,size-2,size-2
+    );
+   }
+  });
+ });
+}
+
+function collide(p){
+ for(let y=0;y<p.matrix.length;y++){
+  for(let x=0;x<p.matrix[y].length;x++){
+   if(p.matrix[y][x]){
+    const bx=p.x+x;
+    const by=p.y+y;
+
+    if(bx<0||bx>=COLS||by>=ROWS)return true;
+    if(by>=0&&board[by][bx])return true;
+   }
+  }
+ }
+ return false;
+}
+
+function merge(){
+ piece.matrix.forEach((row,y)=>{
+  row.forEach((value,x)=>{
+   if(value){
+    const by=piece.y+y;
+    if(by>=0)board[by][piece.x+x]=piece.color;
+   }
+  });
+ });
+}
+
+function clearLines(){
+ let cleared=0;
+
+ outer:
+ for(let y=ROWS-1;y>=0;y--){
+  for(let x=0;x<COLS;x++){
+   if(board[y][x]===0)continue outer;
+  }
+
+  board.splice(y,1);
+  board.unshift(Array(COLS).fill(0));
+  cleared++;
+  y++;
+ }
+
+ if(cleared>0){
+  const points=[0,100,300,500,800];
+  score+=points[cleared]*level;
+  lines+=cleared;
+  level=Math.floor(lines/10)+1;
+  dropInterval=Math.max(100,800-(level-1)*65);
+  updateHUD();
+ }
+}
+
+function spawn(){
+ piece=nextPiece;
+ nextPiece=randomPiece();
+ drawNext();
+
+ if(collide(piece)){
+  endGame();
+ }
+}
+
+function lockPiece(){
+ merge();
+ clearLines();
+ spawn();
+}
+
+function move(dir){
+ if(!playing||paused||gameOver)return;
+
+ piece.x+=dir;
+ if(collide(piece))piece.x-=dir;
+
+ drawBoard();
+}
+
+function rotate(){
+ if(!playing||paused||gameOver)return;
+
+ const old=piece.matrix;
+ const rotated=old[0].map((_,i)=>
+  old.map(row=>row[i]).reverse()
+ );
+
+ piece.matrix=rotated;
+
+ if(collide(piece)){
+  piece.matrix=old;
+
+  // 간단한 벽 킥
+  piece.x++;
+  if(collide(piece)){
+   piece.x-=2;
+   if(collide(piece))piece.x++;
+  }
+ }
+
+ drawBoard();
+}
+
+function softDrop(){
+ if(!playing||paused||gameOver)return;
+
+ piece.y++;
+ if(collide(piece)){
+  piece.y--;
+  lockPiece();
+ }else{
+  score++;
+  updateHUD();
+ }
+
+ drawBoard();
+}
+
+function hardDrop(){
+ if(!playing||paused||gameOver)return;
+
+ let distance=0;
+
+ while(!collide(piece)){
+  piece.y++;
+  distance++;
+ }
+
+ piece.y--;
+ score+=Math.max(0,distance-1)*2;
+ lockPiece();
+ updateHUD();
+ drawBoard();
+}
+
+function updateHUD(){
+ document.getElementById("score").textContent=score;
+ document.getElementById("level").textContent=level;
+ document.getElementById("lines").textContent=lines;
+}
+
+function drop(){
+ piece.y++;
+
+ if(collide(piece)){
+  piece.y--;
+  lockPiece();
+ }
+
+ drawBoard();
+}
+
+function endGame(){
+ playing=false;
+ gameOver=true;
+ document.getElementById("status").textContent="GAME OVER";
+
+ ctx.fillStyle="rgba(0,0,0,0.8)";
+ ctx.fillRect(0,220,300,150);
+
+ ctx.fillStyle="#ff357a";
+ ctx.textAlign="center";
+ ctx.font="bold 25px Arial";
+ ctx.fillText("GAME OVER",150,280);
+
+ ctx.fillStyle="white";
+ ctx.font="16px Arial";
+ ctx.fillText("SCORE: "+score,150,320);
+}
+
+function togglePause(){
+ if(!playing||gameOver)return;
+
+ paused=!paused;
+ document.getElementById("status").textContent=
+  paused?"PAUSED":"PLAYING";
+
+ if(!paused){
+  lastTime=performance.now();
+  animationId=requestAnimationFrame(update);
+ }
+}
+
+function update(time=0){
+ if(!playing||paused)return;
+
+ const delta=time-lastTime;
+ lastTime=time;
+ dropCounter+=delta;
+
+ if(dropCounter>dropInterval){
+  drop();
+  dropCounter=0;
+ }
+
+ animationId=requestAnimationFrame(update);
+}
+
+function startGame(){
+ if(animationId)cancelAnimationFrame(animationId);
+
+ board=createBoard();
+ score=0;
+ lines=0;
+ level=1;
+ dropInterval=800;
+ dropCounter=0;
+ playing=true;
+ paused=false;
+ gameOver=false;
+
+ piece=randomPiece();
+ nextPiece=randomPiece();
+
+ updateHUD();
+ drawNext();
+ drawBoard();
+
+ document.getElementById("status").textContent="PLAYING";
+
+ lastTime=performance.now();
+ animationId=requestAnimationFrame(update);
+}
+
+document.addEventListener("keydown",e=>{
+ if(["ArrowLeft","ArrowRight","ArrowUp",
+     "ArrowDown"," "].includes(e.key)){
+  e.preventDefault();
+ }
+
+ if(e.key==="ArrowLeft")move(-1);
+ if(e.key==="ArrowRight")move(1);
+ if(e.key==="ArrowUp")rotate();
+ if(e.key==="ArrowDown")softDrop();
+ if(e.code==="Space")hardDrop();
+ if(e.key.toLowerCase()==="p")togglePause();
+});
+
+startGame();
+</script>
+</body>
+</html>
